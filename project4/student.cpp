@@ -232,10 +232,10 @@ int deleteStudent(Course *c, int id)
  */
 void preloadStudents(Course *c)
 {
-    Student s1 = {101, "Ali", "Yilmaz", {15, 3, 2004}, {70, 80, 90, 85, 75}, 0.0f, "--"};
-    Student s2 = {102, "Ayse", "Demir", {2, 11, 2005}, {95, 88, 100, 90, 92}, 0.0f, "--"};
-    Student s3 = {103, "Mehmet", "Kaya", {28, 7, 2003}, {45, 60, 70, 80, 50}, 0.0f, "--"};
-    Student s4 = {104, "Zeynep", "Celik", {9, 1, 2005}, {82, 79, 95, 100, 85}, 0.0f, "--"};
+    Student s1 = {101, "Baris", "Yilmaz", {15, 3, 2004}, {70, 80, 90, 85, 75}, 0.0f, "--"};
+    Student s2 = {102, "Saygin", "Fenli", {2, 11, 2005}, {95, 88, 100, 90, 92}, 0.0f, "--"};
+    Student s3 = {103, "Ozlem", "Kaplan", {28, 7, 2003}, {45, 60, 70, 80, 50}, 0.0f, "--"};
+    Student s4 = {104, "Adem", "Celik", {9, 1, 2005}, {82, 79, 95, 100, 85}, 0.0f, "--"};
 
     computeAverage(&s1);
     computeAverage(&s2);
@@ -425,7 +425,7 @@ int loadCourse(Course *c, const char *filename)
  */
 void structCopyTest(void)
 {
-    Student original = {205, "Deniz", "Arslan", {1, 9, 2003}, {88, 92, 100, 95, 90}, 0.0f, "--"};
+    Student original = {205, "Safiye", "Senturk", {1, 9, 1983}, {88, 92, 100, 95, 90}, 0.0f, "--"};
     Student by_assign;
     Student by_memcpy;
     size_t raw;
