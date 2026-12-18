@@ -10,17 +10,9 @@
 #include <climits>
 #include <cmath>
 #include "menu.h"
-
-/* ======================================================================
- * Input
- * ====================================================================== */
-
 /*
  * read_int - prints a prompt and reads one int with scanf; the return value
  *            of scanf is checked and bad input is asked again.
- * Parameters: prompt - text shown before reading
- *             out    - where the value is stored (only on success)
- * Returns   : 1 if a valid int was read, 0 on end of input
  */
 int read_int(const char *prompt, int *out)
 {
@@ -55,10 +47,6 @@ int read_int(const char *prompt, int *out)
 
 /*
  * read_int_in_range - like read_int, but repeats until min <= value <= max.
- * Parameters: prompt   - text shown before reading
- *             min, max - accepted range
- *             out      - where the value is stored (only on success)
- * Returns   : 1 on success, 0 on end of input
  */
 int read_int_in_range(const char *prompt, int min, int max, int *out)
 {
@@ -78,10 +66,6 @@ int read_int_in_range(const char *prompt, int min, int max, int *out)
 /*
  * read_float_in_range - reads a float with scanf (return value checked)
  *                       and repeats until min <= value <= max.
- * Parameters: prompt   - text shown before reading
- *             min, max - accepted range
- *             out      - where the value is stored (only on success)
- * Returns   : 1 on success, 0 on end of input
  */
 int read_float_in_range(const char *prompt, float min, float max, float *out)
 {
@@ -114,8 +98,6 @@ int read_float_in_range(const char *prompt, float min, float max, float *out)
 
 /*
  * trimSpaces - removes spaces and tabs from both ends of a string, in place.
- * Parameters: s - the string to modify
- * Returns   : nothing
  */
 void trimSpaces(char *s)
 {
@@ -135,10 +117,6 @@ void trimSpaces(char *s)
  *             must not be empty, not longer than size - 1 characters and
  *             must not contain ';' (the field separator of the data file).
  *             Invalid text is asked again.
- * Parameters: prompt - text shown before reading
- *             buf    - destination array
- *             size   - size of buf in bytes
- * Returns   : 1 on success, 0 on end of input
  */
 int read_text(const char *prompt, char *buf, int size)
 {
@@ -179,8 +157,6 @@ int read_text(const char *prompt, char *buf, int size)
 /*
  * read_date - reads day, month and year and repeats until they form a
  *             valid date (checked with isValidDate).
- * Parameters: d - address of the date to fill
- * Returns   : 1 on success, 0 on end of input
  */
 int read_date(Date *d)
 {
@@ -198,18 +174,12 @@ int read_date(Date *d)
     }
 }
 
-/* ======================================================================
- * Menu options
- * ====================================================================== */
-
 /*
  * print_menu - prints the main menu with the course code and size.
- * Parameters: c - the course (read only)
- * Returns   : nothing
  */
 void print_menu(const Course *c)
 {
-    printf("\n========== %s STUDENT RECORDS (%d/%d) ==========\n", c->code, c->count, MAX_STUDENTS);
+    printf("STUDENT RECORDS\n", c->code, c->count, MAX_STUDENTS);
     printf(" 1. Add a student\n");
     printf(" 2. Update or delete a student\n");
     printf(" 3. Enter grades\n");
@@ -219,16 +189,8 @@ void print_menu(const Course *c)
     printf(" 7. Save / load file\n");
     printf(" 8. Structure copy test (= vs memcpy, sizeof)\n");
     printf(" 0. Save and exit\n");
-    printf("------------------------------------------------------\n");
 }
 
-/*
- * menuAdd - option 1: reads a new student. The id must be unique and a
- *           warning is printed when the course is full. The new student has
- *           no grades yet (letter "--").
- * Parameters: c - address of the course
- * Returns   : nothing
- */
 void menuAdd(Course *c)
 {
     Student s = {0, "", "", {1, 1, 2000}, {0, 0, 0, 0, 0}, 0.0f, "--"};
@@ -265,8 +227,6 @@ void menuAdd(Course *c)
 /*
  * menuUpdateDelete - option 2: finds a student by id, then updates the name,
  *                    surname or birth date, or deletes the student.
- * Parameters: c - address of the course
- * Returns   : nothing
  */
 void menuUpdateDelete(Course *c)
 {
@@ -282,8 +242,7 @@ void menuUpdateDelete(Course *c)
         printf("No student with id %d.\n", id);
         return;
     }
-    s = &c->list[index];           /* changes are made through this pointer */
-
+    s = &c->list[index];           
     printTableHeader();
     printStudent(*s);
     printf("\n 1. Update name\n 2. Update surname\n 3. Update birth date\n 4. Delete student\n 0. Back\n");
@@ -327,8 +286,6 @@ void menuUpdateDelete(Course *c)
  * menuGrades - option 3: reads the five grades of a student (0-100) and
  *              updates the average and letter grade with updateGrades,
  *              which receives the student's address.
- * Parameters: c - address of the course
- * Returns   : nothing
  */
 void menuGrades(Course *c)
 {
@@ -363,8 +320,6 @@ void menuGrades(Course *c)
  * menuList - option 4: prints all students sorted by surname or by average.
  *            The students are copied (with =) into a local array and that
  *            copy is sorted, so the order in the course does not change.
- * Parameters: c - the course (read only)
- * Returns   : nothing
  */
 void menuList(const Course *c)
 {
@@ -388,13 +343,10 @@ void menuList(const Course *c)
     for (i = 0; i < c->count; i++)
         printStudent(sorted[i]);
 }
-
 /*
  * menuStatistics - option 5: class average, highest and lowest average,
  *                  standard deviation and letter grade distribution of the
  *                  students who have grades.
- * Parameters: c - the course (read only)
- * Returns   : nothing
  */
 void menuStatistics(const Course *c)
 {
@@ -452,8 +404,6 @@ void menuStatistics(const Course *c)
 /*
  * menuAges - option 6: finds the youngest (latest birth date) and the
  *            oldest (earliest birth date) student with compareDates.
- * Parameters: c - the course (read only)
- * Returns   : nothing
  */
 void menuAges(const Course *c)
 {
@@ -481,8 +431,6 @@ void menuAges(const Course *c)
 /*
  * menuFile - option 7: saves the course to the data file or loads it back
  *            (loading replaces the students in memory).
- * Parameters: c - address of the course
- * Returns   : nothing
  */
 void menuFile(Course *c)
 {
