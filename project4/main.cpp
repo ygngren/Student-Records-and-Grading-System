@@ -14,8 +14,6 @@
  * main - program entry point: loads the data, runs the menu loop and saves
  *        the data on exit. The Course is a local variable of main and is
  *        passed to the other functions by address (no global variables).
- * Parameters: none
- * Returns   : 0 on normal termination, 1 if the data could not be saved
  */
 int main(void)
 {
@@ -36,7 +34,7 @@ int main(void)
     do {
         print_menu(&course);
         if (!read_int("Choice: ", &choice))
-            choice = 0;                         /* end of input: save and exit */
+            choice = 0;                         
 
         switch (choice) {
         case 1: menuAdd(&course);          break;
