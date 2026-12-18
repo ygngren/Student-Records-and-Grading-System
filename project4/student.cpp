@@ -15,15 +15,10 @@
 #include <cstring>
 #include "student.h"
 
-/* ======================================================================
- * Dates
- * ====================================================================== */
 
 /*
  * isLeapYear - Gregorian leap-year rule: divisible by 4, except century
- *              years, which must be divisible by 400.
- * Parameters: year - the year
- * Returns   : 1 for a leap year, 0 otherwise
+ *              years, which must be divisible by 400
  */
 int isLeapYear(int year)
 {
@@ -33,8 +28,6 @@ int isLeapYear(int year)
 /*
  * isValidDate - checks a birth date: year 1900..2026, month 1..12 and a day
  *               that exists in that month (29 February only in leap years).
- * Parameters: d - the date (small structure, passed by value)
- * Returns   : 1 if the date is valid, 0 otherwise
  */
 int isValidDate(Date d)
 {
@@ -51,8 +44,6 @@ int isValidDate(Date d)
 
 /*
  * compareDates - compares two dates: first by year, then month, then day.
- * Parameters: a, b - the dates to compare
- * Returns   : negative if a is earlier than b, 0 if equal, positive if later
  */
 int compareDates(Date a, Date b)
 {
@@ -63,14 +54,8 @@ int compareDates(Date a, Date b)
     return a.day - b.day;
 }
 
-/* ======================================================================
- * One student
- * ====================================================================== */
-
 /*
  * isGraded - tells whether grades have been entered for a student.
- * Parameters: s - the student (read only, passed by value)
- * Returns   : 1 if the student has a letter grade, 0 if it is still "--"
  */
 int isGraded(Student s)
 {
@@ -81,8 +66,6 @@ int isGraded(Student s)
  * computeAverage - computes the weighted average of the five grades with
  *                  the WEIGHTS array (rounded to 2 decimals) and finds the
  *                  matching letter grade.
- * Parameters: s - address of the student to update
- * Returns   : nothing (s->average and s->letter are set)
  */
 void computeAverage(Student *s)
 {
@@ -108,9 +91,6 @@ void computeAverage(Student *s)
  * updateGrades - stores the five grades of a student and recomputes the
  *                average and letter grade. The student is changed, so it is
  *                passed by address.
- * Parameters: s      - address of the student to update
- *             grades - array of GRADE_COUNT grades (0..100)
- * Returns   : nothing
  */
 void updateGrades(Student *s, const float grades[])
 {
@@ -142,8 +122,6 @@ void printTableHeader(void)
 /*
  * printStudent - prints one row of the student table. The function only
  *                reads the student, so it receives a copy (pass by value).
- * Parameters: s - the student to print
- * Returns   : nothing
  */
 void printStudent(Student s)
 {
@@ -186,8 +164,6 @@ int studentsEqual(Student a, Student b)
 /*
  * swapStudents - exchanges two whole structures using assignment (=):
  *                every field, including the arrays inside, is copied.
- * Parameters: a, b - addresses of the two students
- * Returns   : nothing
  */
 void swapStudents(Student *a, Student *b)
 {
@@ -196,16 +172,6 @@ void swapStudents(Student *a, Student *b)
     *b = tmp;
 }
 
-/* ======================================================================
- * The course
- * ====================================================================== */
-
-/*
- * initCourse - empties a course and sets its code.
- * Parameters: c    - address of the course
- *             code - course code such as "COMP205"
- * Returns   : nothing
- */
 void initCourse(Course *c, const char *code)
 {
     strncpy(c->code, code, CODE_SIZE - 1);
@@ -215,10 +181,6 @@ void initCourse(Course *c, const char *code)
 
 /*
  * findStudent - linear search by student number.
- * Parameters: c  - the course (read only; passed as const pointer so the
- *                  12 KB structure is not copied)
- *             id - student number to look for
- * Returns   : index in c->list, or -1 if there is no such student
  */
 int findStudent(const Course *c, int id)
 {
@@ -234,9 +196,6 @@ int findStudent(const Course *c, int id)
 /*
  * addStudent - appends a student to the course unless the course is full
  *              or the id is already used.
- * Parameters: c - address of the course
- *             s - the new student (copied into the array with =)
- * Returns   : ADD_OK, ADD_FULL or ADD_DUPLICATE
  */
 int addStudent(Course *c, Student s)
 {
@@ -252,9 +211,6 @@ int addStudent(Course *c, Student s)
 /*
  * deleteStudent - removes a student and shifts the following students one
  *                 place to the left (structure assignment with =).
- * Parameters: c  - address of the course
- *             id - student number to delete
- * Returns   : 1 if the student was deleted, 0 if not found
  */
 int deleteStudent(Course *c, int id)
 {
@@ -273,8 +229,6 @@ int deleteStudent(Course *c, int id)
  * preloadStudents - adds sample students that are created with structure
  *                   initializer lists. Their averages and letter grades are
  *                   then computed.
- * Parameters: c - address of the course
- * Returns   : nothing
  */
 void preloadStudents(Course *c)
 {
@@ -293,14 +247,8 @@ void preloadStudents(Course *c)
     addStudent(c, s4);
 }
 
-/* ======================================================================
- * Sorting
- * ====================================================================== */
-
 /*
  * toLowerAscii - converts 'A'..'Z' to lowercase, other characters unchanged.
- * Parameters: ch - any character
- * Returns   : the lowercase character
  */
 char toLowerAscii(char ch)
 {
@@ -312,8 +260,6 @@ char toLowerAscii(char ch)
 /*
  * compareText - case-insensitive string comparison (like strcmp, but
  *               "demir" and "Demir" are equal).
- * Parameters: a, b - the strings
- * Returns   : negative, 0 or positive like strcmp
  */
 int compareText(const char *a, const char *b)
 {
@@ -331,9 +277,6 @@ int compareText(const char *a, const char *b)
  *               grades at the end, equal averages by surname.
  *               The students are only read, and are passed as const
  *               pointers so that no copy is made in the inner loop.
- * Parameters: a, b - the students to compare
- *             key  - SORT_BY_SURNAME or SORT_BY_AVERAGE
- * Returns   : 1 if a must be listed before b, 0 otherwise
  */
 int comesBefore(const Student *a, const Student *b, int key)
 {
@@ -361,10 +304,6 @@ int comesBefore(const Student *a, const Student *b, int key)
  * sortStudents - selection sort written by hand: for each position the
  *                student that must come first among the rest is found and
  *                the two structures are swapped with = (swapStudents).
- * Parameters: arr - array of students to sort (modified)
- *             n   - number of students
- *             key - SORT_BY_SURNAME or SORT_BY_AVERAGE
- * Returns   : nothing
  */
 void sortStudents(Student arr[], int n, int key)
 {
@@ -380,20 +319,12 @@ void sortStudents(Student arr[], int n, int key)
             swapStudents(&arr[i], &arr[best]);
     }
 }
-
-/* ======================================================================
- * Files
- * ====================================================================== */
-
 /*
  * saveCourse - writes the course to a text file with fprintf. The first
  *              line holds the course code and the number of students; then
  *              one line per student with fields separated by ';' so that
  *              names may contain spaces:
  *              id;name;surname;day;month;year;mt1;mt2;hw1;hw2;final;letter
- * Parameters: c        - the course (read only)
- *             filename - name of the file to create / overwrite
- * Returns   : 1 on success, 0 if the file could not be written
  */
 int saveCourse(const Course *c, const char *filename)
 {
@@ -425,10 +356,6 @@ int saveCourse(const Course *c, const char *filename)
  *              date, grades 0..100, unique id, capacity); bad lines are
  *              skipped with a warning instead of stopping the program.
  *              Averages and letter grades are recomputed from the grades.
- * Parameters: c        - address of the course to fill
- *             filename - name of the file to read
- * Returns   : number of students loaded, or FILE_NOT_FOUND if the file
- *             could not be opened or does not start with a valid header
  */
 int loadCourse(Course *c, const char *filename)
 {
@@ -489,18 +416,12 @@ int loadCourse(Course *c, const char *filename)
     return c->count;
 }
 
-/* ======================================================================
- * Test
- * ====================================================================== */
-
 /*
  * structCopyTest - copies a Student first with = and then with memcpy,
  *                  shows that both copies are identical to the original,
  *                  shows that the copy is independent (the arrays inside
  *                  the structure were copied too) and prints the sizes of
  *                  the structures.
- * Parameters: none
- * Returns   : nothing
  */
 void structCopyTest(void)
 {
